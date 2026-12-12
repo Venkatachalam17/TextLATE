@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import textlateIcon from './assets/textlate-icon.png'
 import './App.css'
 
-const API_URL = 'http://127.0.0.1:8080'
+const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '')
 
 function App() {
   const [languages, setLanguages] = useState([])
@@ -28,7 +28,7 @@ function App() {
           ...data.languages,
         ])
       } catch {
-        setError('Cannot connect to the backend. Make sure it is running on port 8080.')
+        setError(`Cannot connect to the backend at ${API_URL}.`)
       }
     }
 
